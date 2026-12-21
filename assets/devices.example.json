@@ -1,0 +1,24 @@
+{
+  "devices": [
+    {
+      "drawing_tag": "VV_EXAMPLE",
+      "name_zh": "示例破空阀",
+      "location": "C1",
+      "category": "normal_valve",
+      "drawing_page": 1,
+      "inputs": ["I_EXAMPLE_OPEN", "I_EXAMPLE_CLOSE"],
+      "outputs": ["Q_EXAMPLE_OPEN", "Q_EXAMPLE_CLOSE"],
+      "sensor_hmi_number": null
+    },
+    {
+      "drawing_tag": "PE_EXAMPLE",
+      "name_zh": "示例托盘检出光电",
+      "location": "C1",
+      "category": "sensor",
+      "drawing_page": 2,
+      "inputs": ["I_EXAMPLE_TRAY"],
+      "outputs": [],
+      "sensor_hmi_number": "1"
+    }
+  ]
+}

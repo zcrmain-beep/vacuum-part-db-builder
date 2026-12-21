@@ -1,0 +1,74 @@
+{
+  "project": "ExampleVacuumProject",
+  "reviewed": false,
+  "allow_delete": false,
+  "operations": [
+    {
+      "action": "insert",
+      "table": "Part",
+      "values": {
+        "Id": 900,
+        "Location": "C1",
+        "Name": "VV_EXAMPLE",
+        "Node": "Part_State[900]",
+        "Interlock": ""
+      },
+      "evidence": {
+        "drawing": "page 1, VV_EXAMPLE",
+        "plc": "actual PartState assignment for VV_EXAMPLE"
+      }
+    },
+    {
+      "action": "insert",
+      "table": "PartData",
+      "values": {
+        "Id": 900,
+        "PartId": 900,
+        "Name": "OpenTime",
+        "Type": "R",
+        "Node": "Part_Data1[900]",
+        "SetNode": "",
+        "Min": 0,
+        "Max": 10,
+        "Unit": "S",
+        "Chinese": "打开时间"
+      },
+      "evidence": {
+        "drawing": "page 1, VV_EXAMPLE",
+        "plc": "actual Part_Data1[900] assignment"
+      }
+    },
+    {
+      "action": "insert",
+      "table": "PartCommand",
+      "values": {
+        "Id": 900,
+        "PartId": 900,
+        "Command": "Open",
+        "Node": "Part_Command[900]",
+        "EnableNode": "Part_Command_En[900]",
+        "Chinese": "开启",
+        "Info": ""
+      },
+      "evidence": {
+        "drawing": "page 1, VV_EXAMPLE",
+        "plc": "actual button and enable chain for command 900"
+      }
+    },
+    {
+      "action": "insert",
+      "table": "EventDef",
+      "values": {
+        "Id": 900,
+        "Name": "C1 chamber VV_EXAMPLE valve error",
+        "Priority": 7,
+        "Address": "EQ_Alarm1[900]",
+        "Message": "C1腔VV_EXAMPLE阀报错"
+      },
+      "evidence": {
+        "drawing": "page 1, VV_EXAMPLE",
+        "plc": "actual ArrAlarm[900] assignment"
+      }
+    }
+  ]
+}

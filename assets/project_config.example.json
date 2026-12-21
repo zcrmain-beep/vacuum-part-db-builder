@@ -1,0 +1,14 @@
+{
+  "project": "ExampleVacuumProject",
+  "part_data_id_offsets": {
+    "Part_Data1": 0,
+    "Part_Data2": 250
+  },
+  "sensor_name_prefix": "Sensor",
+  "eventdef_name_language": "en",
+  "eventdef_message_language": "zh",
+  "enforce_bilingual_eventdef": true,
+  "display_aliases": {
+    "INTERNAL_NAME": "DISPLAY_NAME"
+  }
+}
