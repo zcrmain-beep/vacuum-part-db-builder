@@ -26,19 +26,35 @@ def render(plan):
     ]
     for (table, action), count in sorted(counts.items()):
         lines.append(f"| {table} | {action} | {count} |")
+    if plan.get("generation"):
+        generation = plan["generation"]
+        lines.extend([
+            "",
+            "## 生成状态",
+            "",
+            f'- 可操作：{generation.get("ready_count", 0)}',
+            f'- 待 PLC 接入：{generation.get("unresolved_count", 0)}',
+            f'- 全部可写库：{generation.get("ready_to_apply", False)}',
+            ""
+        ])
     lines.extend([
         "",
         "## 操作明细",
         "",
-        "| 序号 | 动作 | 表 | 条件 | 内容 | 依据 |",
-        "|---:|---|---|---|---|---|"
+        "| 序号 | 动作 | 表 | 状态 | 条件 | 内容 | 依据 |",
+        "|---:|---|---|---|---|---|---|"
     ])
     for index, op in enumerate(operations, 1):
         lines.append(
             f'| {index} | {op.get("action", "")} | {op.get("table", "")} '
+            f'| {op.get("status", "ready")} '
             f'| {compact(op.get("where", {}))} | {compact(op.get("values", {}))} '
             f'| {compact(op.get("evidence", {}))} |'
         )
+    if plan.get("unresolved"):
+        lines.extend(["", "## 待 PLC 接入项", ""])
+        for item in plan["unresolved"]:
+            lines.append(f'- {item["source_key"]} → {item["table"]}：{item["reason"]}')
     lines.extend([
         "",
         "## 写入限制",

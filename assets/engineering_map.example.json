@@ -1,0 +1,24 @@
+{
+  "io": {
+    "I101": {"address": 0, "evidence": {"plc": "actual EQ_IO[0] assignment"}}
+  },
+  "parts": {
+    "C1.M11": {
+      "part_state": 3,
+      "data": {"Velocity": 4, "Position": 5, "Act_Trq": 6, "ErrorID": 7},
+      "commands": {"FWD": 11, "REV": 12, "JOGFW": 13, "JOGBW": 14, "STOP": 15},
+      "alarm": 19,
+      "evidence": {"plc": "actual M11 state, data, command and alarm assignments"}
+    },
+    "C1.Sensor1": {
+      "part_state": 500,
+      "evidence": {"plc": "actual Sensor1 PartState assignment"}
+    }
+  },
+  "process_channels": {
+    "C1_Chamber_IG_Pressure": {"address": 0, "evidence": {"plc": "actual EQ_Process[0] assignment"}}
+  },
+  "parameters": {
+    "DV_Timeout": {"address": 0, "evidence": {"plc": "actual EQ_Parameter1[0] assignment"}}
+  }
+}

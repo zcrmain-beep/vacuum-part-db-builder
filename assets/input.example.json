@@ -1,0 +1,46 @@
+{
+  "project": "ExampleVacuumProject",
+  "io": [
+    {
+      "Name": "I101",
+      "Type": "IN",
+      "Location": "EBP",
+      "Module": "1",
+      "Chinese": "安全控制器输出1正常",
+      "English": "I101_Safety controller output 1 normal",
+      "Des": "安全控制器输出1正常"
+    }
+  ],
+  "parts": [
+    {"Location": "C1", "Name": "M11", "Interlock": ""},
+    {"Location": "C1", "Name": "Sensor1", "Interlock": ""},
+    {"Location": "EBP", "Name": "EBP分支器_X123", "category": "ethercat", "Des": "EBP分支器_X123"},
+    {"Location": "C41", "Name": "C41旋转阴极NIO", "category": "cooling_water", "Chinese": "C41旋转阴极NIO"}
+  ],
+  "process_channels": [
+    {
+      "Name": "C1_Chamber_IG_Pressure",
+      "Group": "Vacuum_Pressure",
+      "DataType": "REAL",
+      "Unit": "Pa",
+      "Min": 0,
+      "Max": 1000000,
+      "Des": "C1_腔体IG压力",
+      "Filter": ""
+    }
+  ],
+  "parameters": [
+    {
+      "Name": "DV_Timeout",
+      "Unit": "Sec",
+      "Value": 10,
+      "Location": "Sys",
+      "Type": "Time",
+      "Chinese": "门阀检测时间",
+      "English": "DV_Timeout",
+      "DefaultValue": 10,
+      "MinValue": 0,
+      "MaxValue": 100
+    }
+  ]
+}

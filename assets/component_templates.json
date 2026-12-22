@@ -1,0 +1,153 @@
+{
+  "transfer_servo": {
+    "data": [
+      {"Name": "Velocity", "Type": "R", "Unit": "mm/s", "Chinese": "速度", "Min": 0, "Max": 500},
+      {"Name": "Position", "Type": "R", "Unit": "mm", "Chinese": "位置", "Min": 0, "Max": 0},
+      {"Name": "Act_Trq", "Type": "R", "Unit": "N.M", "Chinese": "实际扭矩", "Min": 0, "Max": 2000},
+      {"Name": "ErrorID", "Type": "R", "Unit": "", "Chinese": "报错ID", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "FWD", "Chinese": "正转"},
+      {"Command": "REV", "Chinese": "反转"},
+      {"Command": "JOGFW", "Chinese": "点动正转"},
+      {"Command": "JOGBW", "Chinese": "点动反转"},
+      {"Command": "STOP", "Chinese": "停止"}
+    ],
+    "alarm": {"en": "{location} chamber {name} transfer axis error", "zh": "{location}腔{name}搬送轴报错"}
+  },
+  "dd_motor": {
+    "data": [
+      {"Name": "Velocity", "Type": "R", "Unit": "deg/s", "Chinese": "角速度", "Min": 0, "Max": 0},
+      {"Name": "Position", "Type": "R", "Unit": "deg", "Chinese": "角度", "Min": 0, "Max": 360},
+      {"Name": "Act_Trq", "Type": "R", "Unit": "", "Chinese": "实际扭矩", "Min": 0, "Max": 0},
+      {"Name": "ErrorID", "Type": "R", "Unit": "", "Chinese": "报错ID", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "FWD", "Chinese": "正转"},
+      {"Command": "REV", "Chinese": "反转"},
+      {"Command": "JOGFW", "Chinese": "点动正转"},
+      {"Command": "JOGBW", "Chinese": "点动反转"},
+      {"Command": "STOP", "Chinese": "停止"}
+    ],
+    "alarm": {"en": "{location} chamber {name} DD motor error", "zh": "{location}腔{name}DD电机报错"}
+  },
+  "cathode_rotation": {
+    "data": [
+      {"Name": "Velocity", "Type": "R", "Unit": "r/min", "Chinese": "速度", "Min": 0, "Max": 500},
+      {"Name": "Act_Trq", "Type": "R", "Unit": "N.M", "Chinese": "实际扭矩", "Min": 0, "Max": 2000},
+      {"Name": "ErrorID", "Type": "R", "Unit": "", "Chinese": "报错ID", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "Start", "Chinese": "启动"},
+      {"Command": "Stop", "Chinese": "停止"},
+      {"Command": "Reset", "Chinese": "复位"}
+    ],
+    "alarm": {"en": "{location} chamber {name} cathode rotation axis error", "zh": "{location}腔{name}阴极旋转轴报错"}
+  },
+  "valve": {
+    "data": [
+      {"Name": "OpenTime", "Type": "R", "Unit": "S", "Chinese": "打开时间", "Min": 0, "Max": 0},
+      {"Name": "CloseTime", "Type": "R", "Unit": "S", "Chinese": "关闭时间", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "Open", "Chinese": "开启"},
+      {"Command": "Close", "Chinese": "关闭"}
+    ],
+    "alarm": {"en": "{location} chamber {name} valve error", "zh": "{location}腔{name}阀报错"}
+  },
+  "door_valve": {
+    "data": [
+      {"Name": "OpenTime", "Type": "R", "Unit": "S", "Chinese": "打开时间", "Min": 0, "Max": 0},
+      {"Name": "CloseTime", "Type": "R", "Unit": "S", "Chinese": "关闭时间", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "Open", "Chinese": "开启"},
+      {"Command": "Close", "Chinese": "关闭"}
+    ],
+    "alarm": {"en": "{location} chamber {name} door valve error", "zh": "{location}腔门阀{name}报错"}
+  },
+  "sensor": {
+    "data": [],
+    "commands": [],
+    "alarm": null
+  },
+  "cathode_combined": {
+    "data": [
+      {"Name": "A Voltage", "Type": "R", "Unit": "V", "Chinese": "电源电压", "Min": 0, "Max": 1000},
+      {"Name": "A Current", "Type": "R", "Unit": "A", "Chinese": "电源电流", "Min": 0, "Max": 100},
+      {"Name": "A Power", "Type": "RW", "Unit": "W", "Chinese": "电源功率", "Min": 0, "Max": 10000},
+      {"Name": "A TargetLife", "Type": "RW", "Unit": "KWh", "Chinese": "靶材寿命", "Min": 0, "Max": 10000},
+      {"Name": "A Frequency", "Type": "RW", "Unit": "kHz", "Chinese": "电源频率", "Min": 0, "Max": 100},
+      {"Name": "A Pulse time", "Type": "RW", "Unit": "us", "Chinese": "脉冲时间", "Min": 0, "Max": 1000},
+      {"Name": "Speed", "Type": "R", "Unit": "r/min", "Chinese": "速度", "Min": 0, "Max": 500},
+      {"Name": "ArcCount", "Type": "R", "Unit": "", "Chinese": "打弧次数", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "PS Open", "Chinese": "电源开"},
+      {"Command": "PS Close", "Chinese": "电源关"},
+      {"Command": "SetTargetLife", "Chinese": "设置靶材寿命"},
+      {"Command": "Reset", "Chinese": "电源复位"},
+      {"Command": "AllGasOpen", "Chinese": "所有气体开"},
+      {"Command": "AllGasClose", "Chinese": "所有气体关"}
+    ],
+    "alarm": {"en": "{location} chamber {name} cathode power supply error", "zh": "{location}腔{name}阴极电源报错"}
+  },
+  "dc_power": {
+    "data": [],
+    "commands": [],
+    "alarm": {"en": "{location} chamber {name} DC power supply error", "zh": "{location}腔{name}直流电源报错"}
+  },
+  "pump_set": {
+    "data": [],
+    "commands": [
+      {"Command": "Start", "Chinese": "启动"},
+      {"Command": "Stop", "Chinese": "停止"},
+      {"Command": "Reset", "Chinese": "复位"}
+    ],
+    "alarm": {"en": "{location} chamber {name} pump set error", "zh": "{location}腔{name}泵组报错"}
+  },
+  "turbo_pump": {
+    "data": [
+      {"Name": "Speed", "Type": "R", "Unit": "Hz", "Chinese": "实际转速", "Min": 0, "Max": 450},
+      {"Name": "Current", "Type": "R", "Unit": "A", "Chinese": "电机电流", "Min": 0, "Max": 0},
+      {"Name": "MotorTemp", "Type": "R", "Unit": "°C", "Chinese": "电机温度", "Min": 0, "Max": 0},
+      {"Name": "DcVoltage", "Type": "R", "Unit": "V", "Chinese": "母线电压", "Min": 0, "Max": 0}
+    ],
+    "commands": [
+      {"Command": "Start", "Chinese": "启动"},
+      {"Command": "Stop", "Chinese": "停止"},
+      {"Command": "Reset", "Chinese": "复位"},
+      {"Command": "LowSpeed", "Chinese": "低速"}
+    ],
+    "alarm": {"en": "{location} chamber {name} turbomolecular pump error", "zh": "{location}腔{name}分子泵报错"}
+  },
+  "cryo_pump": {
+    "data": [],
+    "commands": [
+      {"Command": "Start", "Chinese": "启动"},
+      {"Command": "Stop", "Chinese": "停止"},
+      {"Command": "Reset", "Chinese": "复位"}
+    ],
+    "alarm": {"en": "{location} chamber {name} cryopump error", "zh": "{location}腔{name}低温泵报错"}
+  },
+  "vacuum_gauge": {
+    "data": [
+      {"Name": "Pressure", "Type": "R", "Unit": "Pa", "Chinese": "压力", "Min": 0, "Max": 0}
+    ],
+    "commands": [],
+    "alarm": {"en": "{location} chamber {name} vacuum gauge error", "zh": "{location}腔{name}真空计报错"}
+  },
+  "flow_controller": {
+    "data": [
+      {"Name": "Flow", "Type": "R", "Unit": "sccm", "Chinese": "实际流量", "Min": 0, "Max": 0},
+      {"Name": "SetFlow", "Type": "RW", "Unit": "sccm", "Chinese": "设定流量", "Min": 0, "Max": 0}
+    ],
+    "commands": [],
+    "alarm": {"en": "{location} chamber {name} mass flow controller error", "zh": "{location}腔{name}流量计报错"}
+  },
+  "generic": {
+    "data": [],
+    "commands": [],
+    "alarm": {"en": "{location} chamber {name} component error", "zh": "{location}腔{name}部件报错"}
+  }
+}

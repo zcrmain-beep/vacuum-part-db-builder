@@ -68,6 +68,26 @@ rowid 只是 SQLite 记录排列号，不承担部件业务含义。不要把 ro
 
 按图纸、IO 表和工程实际点位填写，不由部件名称虚构。
 
+## EtherCAT
+
+常见字段：Id、Location、Name、Des。按实际分支器、耦合器或设备清单生成，Id 按当前表递增。
+
+## CoolingWater
+
+常见字段：Id、Name、Chinese、Location。按实际冷却水回路生成，不套部件数据或按钮模板。
+
+## ProcessDef
+
+常见字段：Id、Name、Group、DataType、Address、Unit、Min、Max、Des、Filter。Address=EQ_Process[Id]，用于过程记录和曲线通道。
+
+## Parameter
+
+常见字段：Id、Name、Unit、Address、Value、Location、Type、Chinese、English、DefaultValue、MinValue、MaxValue。Address=EQ_Parameter1[Id]，默认值和上下限必须来自项目要求或有效参考配置。
+
+## IO 编号
+
+IO.Id 与 Address=EQ_IO[Id] 对齐。Name、Type、Location、Module 按图纸和 IO 表，English 和 Des 不用于反推接线。
+
 ## 变更计划
 
 统一格式见 assets/plan.example.json。

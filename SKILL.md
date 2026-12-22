@@ -1,6 +1,6 @@
 ---
 name: vacuum-part-db-builder
-description: Build and audit HMI SQLite databases from vacuum-system drawings, IO lists, PLC projects, and Sensor number maps. Use when adding or correcting valves, door valves, motors, Sensors, cathode power supplies, or cathode rotation motors in Part, PartData, PartCommand, EventDef, and IO tables; when mapping database records to PLC interfaces; or when checking duplicate nodes, dead addresses, and PartId links.
+description: Generate and audit HMI SQLite databases from IO lists, chamber component lists, PLC interface maps, vacuum drawings, and Sensor number maps. Use when automatically classifying valves, motors, Sensors, cathode equipment, or pumps; when generating IO, EtherCAT, CoolingWater, Part, PartData, PartCommand, EventDef, ProcessDef, or Parameter records; or when checking duplicate nodes, dead addresses, R/RW settings, and PartId links.
 agent_created: true
 ---
 
@@ -100,19 +100,32 @@ Review:
 
 Read `references/database_schema.md` for field and numbering rules.
 
-### 5. Create the change plan
+### 5. Generate the change plan from IO and component lists
 
-Create JSON using `assets/plan.example.json`.
+Prepare `input.json` from `assets/input.example.json` and the project configuration. Run:
 
-Rules:
+```bash
+python scripts/generate_plan.py project.db input.json \
+  --config project_config.json \
+  --templates component_templates.json \
+  --engineering-map engineering_map.json \
+  --output plan.json \
+  --preview preview.md
+```
 
-- Start with `"reviewed": false`.
-- Use `insert`, `update`, or explicitly reviewed `delete` operations.
-- Give every operation evidence.
-- Insert or update Part before dependent PartData/PartCommand records.
-- Allocate unused engineering interface numbers before writing the plan.
-- Preserve project-specific Part_Data2 Id offsets through the configuration.
-- Leave unavailable data or commands absent instead of using zero or placeholder nodes.
+The generator:
+
+- infers component categories from explicit categories, project overrides, then names;
+- selects allowed data, commands, and alarms from `component_templates.json`;
+- keeps actual speed, position, torque, and error codes R by default;
+- generates RW only when the template requires it and reserves a matching SetNode;
+- allocates unused interface indices and aligns record Ids with those indices;
+- links PartData and PartCommand through PartId;
+- marks unmapped candidates `needs_plc_mapping` and sets `generation.ready_to_apply=false`.
+
+Read `references/input_and_generation.md` for the full input and mapping formats.
+
+For hand-written plans, continue using `assets/plan.example.json`. Every operation requires evidence. Start with `"reviewed": false` and do not use placeholder nodes.
 
 ### 6. Render the preview
 
@@ -134,7 +147,7 @@ python scripts/apply_plan.py project.db plan.json --config project_config.json -
 
 The script:
 
-- refuses unreviewed plans;
+- refuses unreviewed plans and plans with unresolved PLC mappings;
 - refuses an output path equal to the source;
 - validates required fields, evidence, PartId links, Id/interface alignment, Sensor command restrictions, and bilingual EventDef text;
 - refuses deletes unless the plan sets `"allow_delete": true`;
@@ -164,7 +177,11 @@ Confirm:
 - `references/part_rules.md`: component categories and what each category may contain.
 - `references/database_schema.md`: table fields, foreign keys, numbering, naming, and language rules.
 - `references/engineering_mapping.md`: PLC evidence chain and unresolved cases.
+- `references/input_and_generation.md`: IO/component input, category inference, templates, and PLC map.
 - `assets/project_config.example.json`: project-specific numbering and naming configuration.
+- `assets/component_templates.json`: data, command, and alarm templates by component category.
+- `assets/input.example.json`: IO, component, process channel, and parameter input.
+- `assets/engineering_map.example.json`: actual PLC interface map.
 - `assets/devices.example.json`: device ledger format.
 - `assets/plan.example.json`: reviewed-change plan format.
 

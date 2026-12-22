@@ -12,7 +12,11 @@ REQUIRED = {
     "PartData": ("Id", "PartId", "Name", "Type", "Node"),
     "PartCommand": ("Id", "PartId", "Command", "Node", "EnableNode"),
     "EventDef": ("Id", "Name", "Priority", "Address", "Message"),
-    "IO": ("Name", "Type", "Location", "Module", "Address")
+    "IO": ("Id", "Name", "Type", "Location", "Module", "Address"),
+    "EtherCAT": ("Id", "Location", "Name", "Des"),
+    "CoolingWater": ("Id", "Name", "Chinese", "Location"),
+    "ProcessDef": ("Id", "Name", "Group", "DataType", "Address", "Unit", "Des"),
+    "Parameter": ("Id", "Name", "Unit", "Address", "Value", "Location", "Type", "DefaultValue", "MinValue", "MaxValue")
 }
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
@@ -74,6 +78,10 @@ def validate_alignment(table, values, config):
             raise ValueError(f'PartData.Type 只允许 R/RW，实际为 {values["Type"]!r}')
         if values["Type"] == "RW" and not str(values.get("SetNode", "")).strip():
             raise ValueError("RW 数据必须填写真实 SetNode")
+        if values["Type"] == "RW":
+            _, set_index = interface(values["SetNode"])
+            if set_index != index:
+                raise ValueError("RW 数据的 SetNode 下标必须与 Node 下标一致")
     elif table == "PartCommand":
         _, node_index = interface(values["Node"], "Part_Command")
         _, enable_index = interface(values["EnableNode"], "Part_Command_En")
@@ -88,6 +96,18 @@ def validate_alignment(table, values, config):
                 raise ValueError("EventDef.Name 必须填英文，不能含中文")
             if not CJK.search(str(values["Message"])):
                 raise ValueError("EventDef.Message 必须填中文")
+    elif table == "IO":
+        _, index = interface(values["Address"], "EQ_IO")
+        if index != values["Id"]:
+            raise ValueError(f'IO.Id={values["Id"]} 与 Address 不对齐')
+    elif table == "ProcessDef":
+        _, index = interface(values["Address"], "EQ_Process")
+        if index != values["Id"]:
+            raise ValueError(f'ProcessDef.Id={values["Id"]} 与 Address 不对齐')
+    elif table == "Parameter":
+        _, index = interface(values["Address"], "EQ_Parameter1")
+        if index != values["Id"]:
+            raise ValueError(f'Parameter.Id={values["Id"]} 与 Address 不对齐')
 
 
 def schema(connection, table):
@@ -141,7 +161,7 @@ def validate_operation(connection, operation, config):
         merged.update(values)
 
     validate_part_id(connection, table, merged)
-    if table != "IO":
+    if table not in ("EtherCAT", "CoolingWater"):
         validate_alignment(table, merged, config)
 
 
@@ -157,6 +177,11 @@ def apply_plan(source, output, plan, config, overwrite=False):
         raise FileExistsError(f"输出已存在：{output}；需要覆盖时显式使用 --overwrite")
     if any(op.get("action") == "delete" for op in operations) and not plan.get("allow_delete", False):
         raise ValueError("计划含 delete，但 allow_delete 不是 true")
+    if plan.get("generation", {}).get("ready_to_apply") is False:
+        raise ValueError("生成结果仍有待 PLC 接入项，拒绝写库")
+    incomplete = [op.get("source_key", op.get("table")) for op in operations if op.get("status", "ready") != "ready"]
+    if incomplete:
+        raise ValueError(f"以下操作缺少 PLC 接口映射：{incomplete}")
 
     backup = Path(str(output) + ".source_backup")
     shutil.copy2(source, backup)

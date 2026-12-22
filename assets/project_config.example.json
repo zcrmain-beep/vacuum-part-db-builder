@@ -8,6 +8,14 @@
   "eventdef_name_language": "en",
   "eventdef_message_language": "zh",
   "enforce_bilingual_eventdef": true,
+  "default_event_priority": 7,
+  "default_data_array": "Part_Data1",
+  "default_set_data_array": "Part_Data_Set1",
+  "dd_motor_names": ["M14"],
+  "category_overrides": {
+    "M412_A": "cathode_rotation",
+    "M422_A": "cathode_rotation"
+  },
   "display_aliases": {
     "INTERNAL_NAME": "DISPLAY_NAME"
   }
